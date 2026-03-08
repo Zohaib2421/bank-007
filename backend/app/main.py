@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import close_db, connect_db
-from app.routers import health, plaid
+from app.routers import alerts, budget, health, plaid, profile
 
 
 @asynccontextmanager
@@ -31,3 +31,6 @@ app.add_middleware(
 
 app.include_router(health.router)
 app.include_router(plaid.router)
+app.include_router(profile.router)
+app.include_router(budget.router)
+app.include_router(alerts.router)
