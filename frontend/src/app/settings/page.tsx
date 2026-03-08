@@ -1,14 +1,10 @@
 "use client";
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { LinkedAccounts } from "@/components/linked-accounts";
+import { ProfileForm } from "@/components/profile-form";
+import { BudgetCategoriesForm } from "@/components/budget-categories-form";
+import { GoalsForm } from "@/components/goals-form";
 
 export default function SettingsPage() {
   return (
@@ -33,51 +29,15 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="profile" className="mt-4">
-          <Card>
-            <CardHeader>
-              <CardTitle>Profile</CardTitle>
-              <CardDescription>
-                Set your monthly income and fixed expenses.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground py-8 text-center">
-                Profile configuration coming soon.
-              </p>
-            </CardContent>
-          </Card>
+          <ProfileForm />
         </TabsContent>
 
         <TabsContent value="budgets" className="mt-4">
-          <Card>
-            <CardHeader>
-              <CardTitle>Budget Categories</CardTitle>
-              <CardDescription>
-                Define spending categories and monthly limits.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground py-8 text-center">
-                Budget configuration coming soon.
-              </p>
-            </CardContent>
-          </Card>
+          <BudgetCategoriesForm />
         </TabsContent>
 
         <TabsContent value="goals" className="mt-4">
-          <Card>
-            <CardHeader>
-              <CardTitle>Financial Goals</CardTitle>
-              <CardDescription>
-                Set savings, investment, and purchase targets.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground py-8 text-center">
-                Goal configuration coming soon.
-              </p>
-            </CardContent>
-          </Card>
+          <GoalsForm />
         </TabsContent>
       </Tabs>
     </div>
