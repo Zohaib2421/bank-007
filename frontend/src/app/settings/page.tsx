@@ -1,5 +1,14 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+"use client";
+
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { LinkedAccounts } from "@/components/linked-accounts";
 
 export default function SettingsPage() {
   return (
@@ -20,20 +29,7 @@ export default function SettingsPage() {
         </TabsList>
 
         <TabsContent value="accounts" className="mt-4">
-          <Card>
-            <CardHeader>
-              <CardTitle>Linked Financial Accounts</CardTitle>
-              <CardDescription>
-                Connect your bank accounts, credit cards, and investment
-                accounts via Plaid.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground py-8 text-center">
-                Plaid integration will be available in the next update.
-              </p>
-            </CardContent>
-          </Card>
+          <LinkedAccounts />
         </TabsContent>
 
         <TabsContent value="profile" className="mt-4">
