@@ -4,13 +4,16 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import close_db, connect_db
-from app.routers import alerts, budget, health, plaid, profile, transactions
+from app.routers import agent, alerts, budget, health, plaid, profile, transactions
+from app.services.scheduler import start_scheduler, stop_scheduler
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await connect_db()
+    start_scheduler()
     yield
+    stop_scheduler()
     await close_db()
 
 
@@ -35,3 +38,4 @@ app.include_router(profile.router)
 app.include_router(budget.router)
 app.include_router(alerts.router)
 app.include_router(transactions.router)
+app.include_router(agent.router)
