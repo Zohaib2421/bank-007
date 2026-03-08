@@ -14,6 +14,9 @@ class Settings(BaseSettings):
     backend_host: str = "0.0.0.0"
     backend_port: int = 8000
 
+    agent_schedule_hour: int = 6
+    agent_schedule_minute: int = 0
+
     model_config = {"env_file": ".env", "env_file_encoding": "utf-8"}
 
 

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
+import { AgentStatus } from "@/components/agent-status";
 
 const navItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboardIcon },
@@ -46,6 +47,10 @@ export function Sidebar() {
           );
         })}
       </nav>
+      <Separator />
+      <div className="px-3 py-3">
+        <AgentStatus />
+      </div>
     </aside>
   );
 }
